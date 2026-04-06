@@ -39,7 +39,7 @@ export const getTransactions = async (filters: any) => {
       skip,
       take,
       orderBy: { date: 'desc' },
-      include: { createdBy: { select: { name: true, email: true } } } // Join user data safely
+      include: { createdBy: { select: { name: true, email: true } } } 
     }),
     prisma.transaction.count({ where: whereClause }),
   ]);

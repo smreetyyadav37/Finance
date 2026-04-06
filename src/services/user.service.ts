@@ -17,7 +17,7 @@ export const createUser = async (data: any) => {
       passwordHash: hashedPassword,
       role: data.role,
     },
-    select: { // ONLY return safe fields (exclude passwordHash)
+    select: { 
       id: true,
       name: true,
       email: true,

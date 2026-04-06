@@ -4,7 +4,7 @@ import { AuthRequest } from '../middlewares/auth.middleware';
 
 export const create = async (req: AuthRequest, res: Response) => {
   try {
-    const userId = req.user!.id; // Guaranteed by authMiddleware
+    const userId = req.user!.id; 
     const transaction = await TransactionService.createTransaction(req.body, userId);
     res.status(201).json({ success: true, data: transaction });
   } catch (error: any) {
@@ -23,7 +23,7 @@ export const getAll = async (req: Request, res: Response) => {
 
 export const update = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id as string; // Explicitly tell TS this is a string
+    const id = req.params.id as string; 
     const transaction = await TransactionService.updateTransaction(id, req.body);
     res.status(200).json({ success: true, data: transaction });
   } catch (error: any) {
@@ -33,7 +33,7 @@ export const update = async (req: Request, res: Response) => {
 
 export const remove = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id as string; // Explicitly tell TS this is a string
+    const id = req.params.id as string; 
     await TransactionService.deleteTransaction(id);
     res.status(200).json({ success: true, message: 'Transaction deleted successfully' });
   } catch (error: any) {
